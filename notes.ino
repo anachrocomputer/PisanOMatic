@@ -108,7 +108,7 @@ struct noteRec note[NOTES];
 // Wave generation look-up table
 char wave[NOTES][SAMPLESIZE];
 
-PROGMEM prog_char waveforms[MAXVOICES * SAMPLESIZE] = {
+const PROGMEM char waveforms[MAXVOICES * SAMPLESIZE] = {
       0,   6,  12,  19,  25,  31,  37,  43,  /* sine */
      49,  54,  60,  65,  71,  76,  81,  85,
      90,  94,  98, 102, 106, 109, 112, 115,
@@ -240,7 +240,7 @@ PROGMEM prog_char waveforms[MAXVOICES * SAMPLESIZE] = {
 };
 
 // Envelope look-up table in program memory (Flash ROM)
-PROGMEM prog_uchar env[MAXENVELOPES * 256] = {
+const PROGMEM unsigned char env[MAXENVELOPES * 256] = {
 /* Envelope 0 */
    85,  84,  84,  84,  83,  83,  83,  82,
    82,  82,  81,  81,  81,  80,  80,  80,
@@ -445,7 +445,7 @@ PROGMEM prog_uchar env[MAXENVELOPES * 256] = {
 // Stepped chromatic mapping
 // n = (65536 * freq) / 31250
 // Place this table in program memory (Flash ROM) to save RAM
-PROGMEM prog_uint16_t midiTable[128] = {
+const PROGMEM uint16_t midiTable[128] = {
 /*  C,   C#,    D,   D#,    E,    F,   F#,    G,   G#,    A,   A#,    B */
    17,   18,   19,   20,   22,   23,   24,   26,   27,   29,   31,   32,
    34,   36,   38,   41,   43,   46,   48,   51,   54,   58,   61,   65,                                  
