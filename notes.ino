@@ -788,9 +788,6 @@ SIGNAL(PWM_INTERRUPT)
   PORTB |= 0x01;  // digitalWrite (slaveSelectPin, HIGH);
 #endif
 
-  if (volumeCounter < NOTES)
-    PORTB |= (1<<4);   // digitalWrite (12, HIGH);
-
   // Now start computing the next sample
   output = 0;
   
@@ -837,10 +834,12 @@ SIGNAL(PWM_INTERRUPT)
       }
     }        
 #endif
-    
+
     // Stagger the envelope calculations so the we don't make the ISR
     // run for too long (by working on all channels at once).
     if (volumeCounter == i) {
+      PORTB |= (1<<4);   // digitalWrite (12, HIGH);
+      
       // Process volume every 256 times round the loop so we can have decent note lengths.
       // We go through here every 32*256 microsecs, 8 millisecs, 128 times / sec.
       // Apply envelope shaping to the note fundamental volume.
@@ -875,6 +874,8 @@ SIGNAL(PWM_INTERRUPT)
       }
 #endif
     }
+
+    PORTB &= ~(1<<4);  // digitalWrite (12, LOW);
   }
 
 #ifdef PWM_8BIT
@@ -892,5 +893,5 @@ SIGNAL(PWM_INTERRUPT)
 #endif
 
   // Debug pin for scope
-  PORTB &= ~((1<<0)|(1<<4));  // digitalWrite (8, LOW); digitalWrite (12, LOW);
+  PORTB &= ~(1<<0);  // digitalWrite (8, LOW);
 }

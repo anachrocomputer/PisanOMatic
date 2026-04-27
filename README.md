@@ -17,7 +17,7 @@ Runs on Arduino Duemilanove with ATmega328 microcontroller.
 | 7           | Trigger 2  | Pull HIGH. Bring LOW to trigger note on Generator 2 |
 | 8           | Debug 1    | HIGH when inside PWM ISR                            |
 | 9           | Envelope 2 | PWM representing amplitude of voice 2               |
-| 12          | Debug 2    | HIGH during note generation                         |
+| 12          | Debug 2    | HIGH during envelope generation                     |
 
 PWM amplitude signals may have been added to drive LEDs.
 
@@ -31,4 +31,16 @@ PWM amplitude signals may have been added to drive LEDs.
 
 Other voices and envelopes are available, but at present can only be selected by
 modifying the code and recompiling.
+
+## ISR Timing ##
+
+With NOTES set to 3, as we usually have it,
+the timer ISR that fires every 32us runs for 16.8us.
+This means that we're using just over 50% of the CPU time for note generation.
+
+## Compile-Time Options ##
+
+Adding the \#define DO_VIBRATO makes the note generation ISR take 28.8us.
+It uses a square-wve modulation, which does not sound very good.
+Maybe we could add a proper synthesiser-style LFO?
 
